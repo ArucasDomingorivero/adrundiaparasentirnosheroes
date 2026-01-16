@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un día para sentirnos héroes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #c33042;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #ffffff;
+            height: 100vh;
+        }
+
+        /* Blobs de fondo orgánicos */
+        @keyframes flow {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(30px, -50px) scale(1.1) rotate(5deg); }
+            66% { transform: translate(-20px, 20px) scale(0.9) rotate(-5deg); }
+            100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+        }
+
+        /* Animación de flotación del bloque de texto */
+        @keyframes floatBlock {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .fluid-blob {
+            filter: blur(45px);
+            pointer-events: none;
+            position: absolute;
+            border-radius: 50%;
+            background-color: var(--primary-red);
+            animation: flow 20s infinite ease-in-out;
+        }
+
+        /* Contenedor principal */
+        .text-container {
+            position: relative;
+            z-index: 10;
+            cursor: default;
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Título principal */
+        .headline {
+            color: var(--primary-red);
+            transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+            animation: floatBlock 6s infinite ease-in-out;
+            display: block;
+            position: relative;
+            z-index: 11;
+        }
+
+        /* Texto de la fecha */
+        .date-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.85);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+            white-space: nowrap;
+            width: 100%;
+            filter: blur(20px);
+            z-index: 12;
+            color: var(--primary-red);
+            font-weight: 900;
+            letter-spacing: 0.15em;
+        }
+
+        /* Estados Activos (activados por hover o por script automático) */
+        .text-container:hover .headline,
+        .text-container.is-date-active .headline {
+            opacity: 0;
+            transform: translateY(-50px) scale(1.05);
+            filter: blur(15px);
+        }
+
+        .text-container:hover .date-text,
+        .text-container.is-date-active .date-text {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            filter: blur(0);
+        }
+
+        .text-container:hover .divider,
+        .text-container.is-date-active .divider {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .divider {
+            height: 5px;
+            width: 120px;
+            background-color: var(--primary-red);
+            border-radius: 999px;
+            opacity: 0.2;
+            margin-top: 40px;
+            transition: all 0.7s ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <!-- Fondo de Formas Orgánicas -->
+    <div class="fixed inset-0 overflow-hidden -z-10 bg-white">
+        <div class="fluid-blob w-[45vw] h-[45vw] -top-32 -left-32 opacity-60"></div>
+        <div class="fluid-blob w-[55vw] h-[55vw] -bottom-40 -right-40 opacity-30" style="animation-delay: -4s;"></div>
+        <div class="fluid-blob w-[30vw] h-[30vw] top-1/2 -left-40 opacity-20" style="animation-delay: -8s;"></div>
+        
+        <svg class="absolute top-1/4 left-1/4 w-3/4 h-3/4 opacity-10 fluid-blob" style="animation-duration: 25s; filter: blur(60px);" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#c33042" d="M44.7,-76.4C58.1,-69.2,69.5,-57.4,77.3,-43.7C85.1,-30,89.2,-15,88.4,-0.4C87.7,14.1,82.1,28.2,74.1,41.4C66.1,54.6,55.7,66.9,42.7,74.1C29.7,81.3,14.8,83.4,-0.4,84.1C-15.7,84.8,-31.4,84,-45.3,77.5C-59.2,71,-71.4,58.8,-79.1,44.6C-86.8,30.4,-90,14.2,-88.9,-1.6C-87.8,-17.4,-82.5,-32.8,-73.4,-45.8C-64.3,-58.8,-51.4,-69.4,-37.4,-76.2C-23.4,-83,-11.7,-85.9,2,-89.4C15.7,-92.9,31.3,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+        </svg>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main id="main-container" class="text-container group">
+        <h1 class="headline text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight px-6 select-none">
+            “Un día para sentirnos héroes”
+        </h1>
+
+        <div class="date-text text-5xl sm:text-7xl md:text-8xl lg:text-9xl px-6 select-none uppercase">
+            29 DE ENERO
+        </div>
+        
+        <div class="divider"></div>
+    </main>
+
+    <script>
+        const container = document.getElementById('main-container');
+        
+        function startAnimationLoop() {
+            // Ciclo infinito: 5 segundos frase -> 3 segundos fecha
+            setTimeout(() => {
+                // Activar Fecha
+                container.classList.add('is-date-active');
+                
+                setTimeout(() => {
+                    // Volver a Frase
+                    container.classList.remove('is-date-active');
+                    startAnimationLoop(); // Repetir
+                }, 3000); // Duración de la fecha
+                
+            }, 5000); // Duración de la frase
+        }
+
+        // Iniciar el bucle al cargar
+        window.addEventListener('load', startAnimationLoop);
+    </script>
+
+</body>
+</html>
